@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Royal Taste Restaurant | 404</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#111111">
+    <meta property="og:image" content="brand-cover-1200x630.png">
+    <meta name="description" content="Page not found for Royal Taste restaurant">
+    <meta property="og:title" content="Royal Taste Restaurant | 404" />
+    <meta property="og:description" content="Page not found for Royal Taste restaurant" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="brand-cover-1200x630.png" />
+    <style>
+        /* إعادة تعيين المسافات */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { 
+            background:
+                radial-gradient(circle at 20% 20%, rgba(245,158,11,.14), transparent 25%),
+                radial-gradient(circle at 80% 0%, rgba(251,113,133,.12), transparent 22%),
+                linear-gradient(180deg, #0b1120 0%, #0f172a 45%, #111827 100%);
+            color: #ffffff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .error-container { 
+            text-align: center; 
+            max-width: 600px; 
+            padding: 40px; 
+            backdrop-filter: blur(10px);
+            background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.35);
+        }
+
+        /* تأثير الأنيميشن للرقم */
+        .glitch-num { 
+            font-size: 120px; 
+            font-weight: 900; 
+            color: white; 
+            line-height: 1; 
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h2 { font-size: 28px; margin-bottom: 15px; color: #fff; }
+        p { color: #a0aec0; margin-bottom: 30px; font-size: 16px; line-height: 1.6; }
+
+        /* الأزرار الاحترافية */
+        .btn-group { display: flex; gap: 15px; justify-content: center; }
+        .btn { 
+            display: inline-block; 
+            padding: 12px 28px; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .btn-primary {
+            display:inline-flex; 
+            align-items:center; 
+            gap:12px;
+            padding:14px 22px; 
+            border-radius:999px; 
+            border:1px solid rgba(255,255,255,.12);
+            background:linear-gradient(135deg, rgba(245,158,11,.96), rgba(251,113,133,.90));
+            color:#fff; 
+            font-weight:700; 
+            box-shadow:0 24px 60px rgba(0,0,0,.35);
+            transition:.25s transform, .25s filter, .25s box-shadow;
+        }
+        .btn-primary:hover {
+            transform:translateY(-3px) scale(1.01); 
+            filter:saturate(1.08);
+        }
+        
+        .timer-box { font-size: 14px; color: #64748b; margin-top: 25px; }
+        #countdown { color: #ff007f; font-weight: bold; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="error-container">
+        <div class="glitch-num">404</div>
+        <h1>صفحتك اتبخرت بالكامل!</h1>
+        <p>يبدو أنك هبطت في مكان خاطئ، أو أن الصفحة تم نقلها إلى عنوان آخر بالكامل.</p>
+        
+        <div class="btn-group">
+            <a href="/" class="btn btn-primary">العودة للرئيسية</a>
+        </div>
+        
+        <div class="timer-box">سيتم سحبك آلياً إلى الرئيسية خلال <span id="countdown">10</span> ثوانٍ.</div>
+    </div>
+
+    <script>
+        // منطق التوجيه التلقائي مع الحماية من التكرار اللانهائي
+        let count = 10;
+        const countdownElement = document.getElementById('countdown');
+        
+        const counter = setInterval(() => {
+            count--;
+            countdownElement.textContent = count;
+            if (count <= 0) {
+                clearInterval(counter);
+                // استخدام المسار المطلق لضمان الجذر دائماً
+                window.location.href = "/"; 
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
